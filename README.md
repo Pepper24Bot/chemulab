@@ -16,11 +16,14 @@ A Next.js application with authentication powered by Supabase.
 ## Features
 
 - ✅ User authentication (Sign In/Sign Up)
+- ✅ Email verification after signup
 - ✅ Protected dashboard
+- ✅ User profile management with editable fields
 - ✅ Dark/Light mode toggle
 - ✅ Type-safe with TypeScript
 - ✅ Responsive design
 - ✅ Form validation
+- ✅ User type roles (Teacher, Student, Admin)
 
 ## Getting Started
 
@@ -95,9 +98,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ```
 science-project/
 ├── app/
-│   ├── dashboard/          # Protected dashboard page
+│   ├── dashboard/          # Protected dashboard with profile editing
 │   ├── signin/             # Sign in page
-│   ├── signup/             # Sign up page
+│   ├── signup/             # Sign up page with email verification
 │   ├── globals.css         # Global styles
 │   ├── layout.tsx          # Root layout with providers
 │   └── page.tsx            # Home page
@@ -115,17 +118,25 @@ science-project/
 └── ...config files
 ```
 
-## Sign Up Form Fields
+## Authentication Flow
 
-The sign-up form includes:
-
-- **First Name** (required)
-- **Middle Name** (optional)
-- **Last Name** (required)
-- **Birthdate** (required)
+### Sign Up
+Users can create an account with:
 - **Email** (required)
 - **Password** (required, min 6 characters)
-- **User Type** (required) - Options: Student, Teacher, Researcher, Admin
+- **User Type** (required) - Options: Teacher, Student, Admin
+
+After successful signup, users are shown a verification message prompting them to check their email for a verification link.
+
+### Dashboard Profile Management
+Once signed in, users can view and update their profile information:
+- **First Name**
+- **Middle Name**
+- **Last Name**
+- **Birthdate**
+- **User Type** (Teacher, Student, or Admin)
+
+Profile information is stored in Supabase user metadata and can be edited directly from the dashboard.
 
 ## Available Scripts
 
